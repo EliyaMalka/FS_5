@@ -2,48 +2,42 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { usePersistedState } from '../hooks/usePersistedState';
-import { useGuard } from '../hooks/useGuard';
 import { useAuth } from '../context/AuthContext';
 
 export default function Photos() {
     const { albumId } = useParams();
     const { currentUser } = useAuth();
-    const guard = useGuard();
     
     const [photos, setPhotos] = useState([]);
     const [visibleCount, setVisibleCount] = useState(10); 
     
-    // סטייטים להוספת תמונה
+    // הסטייט החדש שאחראי על הצגת מסך השגיאה
+    const [accessDenied, setAccessDenied] = useState(false); 
+    
     const [newPhotoTitle, setNewPhotoTitle] = usePersistedState('PhotosDraftNewPhotoTitle', '');
     const [newPhotoUrl, setNewPhotoUrl] = usePersistedState('PhotosDraftNewPhotoUrl', '');
 
-    // סטייטים לעריכת תמונה
     const [editingPhotoId, setEditingPhotoId] = useState(null);
     const [editPhotoTitle, setEditPhotoTitle] = usePersistedState('PhotosDraftEditPhotoTitle', '');
     const [editPhotoUrl, setEditPhotoUrl] = usePersistedState('PhotosDraftEditPhotoUrl', '');
 
     useEffect(() => {
         const fetchPhotos = async () => {
-            const album = await api.getAlbumById(albumId);
-
-            const isAuthorized = guard(
-                album && album.userId === currentUser.id, 
-                '/home', 
-                'שגיאת אבטחה: אלבום זה אינו שייך לך או שאינו קיים. מוחזר לדף הבית.'
-            );
-
-            if (!isAuthorized) return;
-
-            const data = await api.getPhotosByAlbumId(albumId);
-            setPhotos(data);
+            try {
+                // מנסים למשוך תמונות מהשרת
+                const data = await api.getPhotosByAlbumId(albumId);
+                setPhotos(data);
+                setAccessDenied(false); // אם הצליח, נוודא שאין שגיאה
+            } catch (error) {
+                // אם השרת חסם (403), ה-api זרק שגיאה והגענו לכאן!
+                setAccessDenied(true); // נדליק את מסך השגיאה
+            }
         };
-        if (currentUser)
-    {
-        fetchPhotos();
-    }
-    }, [albumId, currentUser, guard]);
+        if (currentUser) {
+            fetchPhotos();
+        }
+    }, [albumId, currentUser]);
 
-    // --- פעולות על תמונות ---
     const handleAddPhoto = async (e) => {
         e.preventDefault();
         if (!newPhotoTitle.trim() || !newPhotoUrl.trim()) return;
@@ -56,7 +50,7 @@ export default function Photos() {
         const nextSerial = lastSerial + 1;
 
         const newPhoto = {
-            albumId: albumId,
+            albumId: Number(albumId),
             serialNumber: nextSerial,
             title: newPhotoTitle,
             url: newPhotoUrl,
@@ -80,7 +74,7 @@ export default function Photos() {
     const handleEditStart = (photo) => {
         setEditingPhotoId(photo.id);
         setEditPhotoTitle(photo.title);
-        setEditPhotoUrl(photo.url); // אפשר לערוך גם את הכתובת
+        setEditPhotoUrl(photo.url); 
     };
 
     const handleEditSave = async (id) => {
@@ -93,11 +87,28 @@ export default function Photos() {
         });
         
         setPhotos(photos.map(p => p.id === id ? updatedPhoto : p));
-        setEditingPhotoId(null); // סגירת מצב העריכה
+        setEditingPhotoId(null); 
     };
 
     const visiblePhotos = photos.slice(0, visibleCount);
 
+    // --- תצוגת מסך שגיאה אם המשתמש נחסם על ידי השרת ---
+    if (accessDenied) {
+        return (
+            <div className="card shadow-sm text-end border-danger mt-3">
+                <div className="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                    <h4 className="mb-0">שגיאת אבטחה</h4>
+                    <Link to="/home/albums" className="btn btn-sm btn-light">חזרה לאלבומים שלי</Link>
+                </div>
+                <div className="card-body text-center p-5">
+                    <h3 className="text-danger mb-3">גישה נדחתה</h3>
+                    <p className="fs-5">האלבום שניסית לגשת אליו אינו קיים או שאינו שייך לך.</p>
+                </div>
+            </div>
+        );
+    }
+
+    // --- התצוגה הרגילה ---
     return (
         <div className="card shadow-sm text-end">
             <div className="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
@@ -130,7 +141,6 @@ export default function Photos() {
                             <div key={photo.id} className="col">
                                 <div className="card h-100 shadow-sm">
                                     {editingPhotoId === photo.id ? (
-                                        // תצוגת מצב עריכה
                                         <div className="card-body p-2 d-flex flex-column gap-2">
                                             <input 
                                                 type="text" 
@@ -152,7 +162,6 @@ export default function Photos() {
                                             </div>
                                         </div>
                                     ) : (
-                                        // תצוגה רגילה
                                         <>
                                             <img src={photo.thumbnailUrl} className="card-img-top" alt={photo.title} style={{ height: '150px', objectFit: 'cover' }} />
                                             <div className="card-body p-2 d-flex flex-column justify-content-between">

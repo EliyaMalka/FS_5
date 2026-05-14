@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const AuthContext = createContext();
@@ -6,16 +6,11 @@ const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider = ({ children }) => {
-    const [currentUser, setCurrentUser] = useState(null);
-    const navigate = useNavigate();
-
-    // קריטי: בדיקה בעת טעינת האפליקציה אם יש משתמש שמור בזיכרון המקומי
-    useEffect(() => {
+    const [currentUser, setCurrentUser] = useState(() => {
         const storedUser = localStorage.getItem('user');
-        if (storedUser) {
-            setCurrentUser(JSON.parse(storedUser));
-        }
-    }, []);
+        return storedUser ? JSON.parse(storedUser) : null;
+    });
+    const navigate = useNavigate();
 
     const login = (userData) => {
         setCurrentUser(userData);
