@@ -1,0 +1,174 @@
+{
+  "users": [
+    {
+      "username": "r",
+      "website": "r",
+      "name": "r",
+      "email": "r@gmail.com",
+      "id": "cSbmS1jq6F4"
+    },
+    {
+      "username": "a",
+      "website": "a",
+      "name": "a",
+      "email": "a@gmail.com",
+      "id": "PaL87lfWmKY"
+    }
+  ],
+  "albums": [
+    {
+      "userId": "cSbmS1jq6F4",
+      "serialNumber": 1,
+      "title": "a",
+      "id": "nZ3KZh-tqgQ"
+    },
+    {
+      "userId": "PaL87lfWmKY",
+      "serialNumber": 1,
+      "title": "a",
+      "id": "2bf3jFTzggs"
+    }
+  ],
+  "photos": [
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 1,
+      "title": "a",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "qiFY0IUqAVg"
+    },
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 2,
+      "title": "b",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "SCL-F4Jysc4"
+    },
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 3,
+      "title": "c",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "zpLRRP5pUcc"
+    },
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 4,
+      "title": "d",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "OclrmJszv3w"
+    },
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 5,
+      "title": "e",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "wVT2Rz0JTT4"
+    },
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 6,
+      "title": "f",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "OIBuVxSB4Ew"
+    },
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 7,
+      "title": "g",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "1-faE2YHuQ8"
+    },
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 8,
+      "title": "h",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "nUVuBjX-ZQ8"
+    },
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 9,
+      "title": "i",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "lXy1JXPq_Jg"
+    },
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 10,
+      "title": "j",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "nIWQTCf6Hec"
+    },
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 11,
+      "title": "k",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "SZQftlfE6zY"
+    },
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 12,
+      "title": "m",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "LNG7yGH88_0"
+    },
+    {
+      "albumId": "2bf3jFTzggs",
+      "serialNumber": 1,
+      "title": "a",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "cRXCfftocpI"
+    },
+    {
+      "albumId": "nZ3KZh-tqgQ",
+      "serialNumber": 13,
+      "title": "n",
+      "url": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "thumbnailUrl": "https://dalicanvas.co.il/wp-content/uploads/2022/10/%D7%AA%D7%9E%D7%95%D7%A0%D7%AA-%D7%A0%D7%95%D7%A3-%D7%99%D7%9D-%D7%A0%D7%A7%D7%99.jpg",
+      "id": "N7VkeQl0rgc"
+    }
+  ],
+  "posts": [
+    {
+      "userId": "cSbmS1jq6F4",
+      "serialNumber": 1,
+      "title": "a",
+      "body": "a",
+      "id": "Eo8SV9KN0Fw"
+    }
+  ],
+  "comments": [
+    {
+      "postId": "Eo8SV9KN0Fw",
+      "name": "r",
+      "email": "r@gmail.com",
+      "body": "b",
+      "id": "UeKZnnhY2uU"
+    }
+  ],
+  "todos": [
+    {
+      "userId": "cSbmS1jq6F4",
+      "serialNumber": 1,
+      "title": "a",
+      "completed": false,
+      "id": "7ypSdi-Ra5E"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
