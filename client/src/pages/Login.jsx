@@ -6,7 +6,7 @@ import { usePersistedState } from '../hooks/usePersistedState';
 
 export default function Login() {
     const [username, setUsername] = usePersistedState('todoDraftUsername', '');
-    const [password, setPassword] = useState(''); 
+    const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const { login } = useAuth();
 

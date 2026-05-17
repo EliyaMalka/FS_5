@@ -26,8 +26,7 @@ function App() {
             <Route path="/home/*" element={
             <ProtectedRoute>
               <Home />
-            </ProtectedRoute>
-          }>
+            </ProtectedRoute>}>
             <Route path="todos" element={<Todos />} />
             <Route path="posts" element={<Posts />} />
             <Route path="albums" element={<Albums />} />

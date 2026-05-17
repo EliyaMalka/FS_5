@@ -21,6 +21,7 @@ export const AuthProvider = ({ children }) => {
     const logout = () => {
         setCurrentUser(null);
         localStorage.removeItem('user');
+        sessionStorage.clear();
         navigate('/login');
     };
 

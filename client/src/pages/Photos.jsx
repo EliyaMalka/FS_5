@@ -11,7 +11,6 @@ export default function Photos() {
     const [photos, setPhotos] = useState([]);
     const [visibleCount, setVisibleCount] = useState(10); 
     
-    // הסטייט החדש שאחראי על הצגת מסך השגיאה
     const [accessDenied, setAccessDenied] = useState(false); 
     
     const [newPhotoTitle, setNewPhotoTitle] = usePersistedState('PhotosDraftNewPhotoTitle', '');
@@ -53,8 +52,7 @@ export default function Photos() {
             albumId: Number(albumId),
             serialNumber: nextSerial,
             title: newPhotoTitle,
-            url: newPhotoUrl,
-            thumbnailUrl: newPhotoUrl 
+            url: newPhotoUrl
         };
 
         const savedPhoto = await api.addPhoto(newPhoto);
@@ -82,8 +80,7 @@ export default function Photos() {
         
         const updatedPhoto = await api.updatePhoto(id, { 
             title: editPhotoTitle, 
-            url: editPhotoUrl,
-            thumbnailUrl: editPhotoUrl 
+            url: editPhotoUrl
         });
         
         setPhotos(photos.map(p => p.id === id ? updatedPhoto : p));
@@ -163,7 +160,7 @@ export default function Photos() {
                                         </div>
                                     ) : (
                                         <>
-                                            <img src={photo.thumbnailUrl} className="card-img-top" alt={photo.title} style={{ height: '150px', objectFit: 'cover' }} />
+                                            <img src={photo.url} className="card-img-top" alt={photo.title} style={{ height: '150px', objectFit: 'cover' }} />
                                             <div className="card-body p-2 d-flex flex-column justify-content-between">
                                                 <small className="card-title text-truncate d-block mb-2" title={photo.title}>
                                                     <strong>[{displayId}]</strong> {photo.title}

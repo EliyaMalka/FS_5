@@ -12,7 +12,7 @@ export default function Home() {
             {/* תפריט ניווט עליון */}
             <nav className="navbar navbar-expand-lg navbar-dark bg-dark mb-4 rounded shadow-sm">
                 <div className="container-fluid">
-                    <span className="navbar-brand">שלום, {currentUser?.name}</span>
+                    <span className="navbar-brand">hello, {currentUser?.name}</span>
                     
                     <div className="d-flex gap-2 flex-wrap mt-2 mt-lg-0">
                         <button className="btn btn-info text-white" onClick={() => setShowInfo(true)}>Info</button>

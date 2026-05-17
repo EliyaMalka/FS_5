@@ -34,7 +34,7 @@ export default function Register() {
         e.preventDefault();
         const newUser = {
             username,
-            website: password, // שומרים את הסיסמה בשדה website לפי הדרישה
+            website: password,
             name,
             email
         };
