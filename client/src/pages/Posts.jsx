@@ -5,10 +5,10 @@ import { usePersistedState } from '../hooks/usePersistedState';
 
 export default function Posts() {
     const { currentUser } = useAuth();
-    
+
     // סטייטים לפוסטים
     const [posts, setPosts] = useState([]);
-    const [viewMode, setViewMode] = useState('all'); 
+    const [viewMode, setViewMode] = useState('all');
     const [newPostTitle, setNewPostTitle] = usePersistedState('PostsDraftNewPostTitle', '');
     const [newPostBody, setNewPostBody] = usePersistedState('PostsDraftNewPostBody', '');
     const [searchQuery, setSearchQuery] = usePersistedState('PostsDraftSearchQuery', '');
@@ -59,6 +59,7 @@ export default function Posts() {
 
         const newPost = {
             userId: currentUser.id,
+            authorName: currentUser.name,
             serialNumber: nextSerial,
             title: newPostTitle,
             body: newPostBody
@@ -139,12 +140,12 @@ export default function Posts() {
                         <h4 className="mb-0">פוסטים</h4>
                     </div>
                     <div className="card-body">
-                        
+
                         {/* כפתורי מעבר בין כל הפוסטים לפוסטים שלי */}
                         <div className="btn-group w-100 mb-4">
-                            <button className={`btn ${viewMode === 'all' ? 'btn-primary' : 'btn-outline-primary'}`} 
+                            <button className={`btn ${viewMode === 'all' ? 'btn-primary' : 'btn-outline-primary'}`}
                                 onClick={() => setViewMode('all')}>כל הפוסטים</button>
-                            <button className={`btn ${viewMode === 'mine' ? 'btn-primary' : 'btn-outline-primary'}`} 
+                            <button className={`btn ${viewMode === 'mine' ? 'btn-primary' : 'btn-outline-primary'}`}
                                 onClick={() => setViewMode('mine')}>הפוסטים שלי</button>
                         </div>
 
@@ -154,14 +155,14 @@ export default function Posts() {
                                 <option value="title">חיפוש בכותרת</option>
                                 <option value="id">חיפוש לפי מזהה</option>
                             </select>
-                            <input type="text" className="form-control" placeholder="חיפוש..." 
+                            <input type="text" className="form-control" placeholder="חיפוש..."
                                 value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
                         </div>
 
                         {/* טופס הוספה (זמין רק בטאב 'הפוסטים שלי' או שמוסיף משלך תמיד) */}
                         <form onSubmit={handleAddPost} className="mb-4 p-3 bg-light rounded border">
                             <h6>יצירת פוסט חדש</h6>
-                            <input type="text" className="form-control mb-2" placeholder="כותרת הפוסט..." 
+                            <input type="text" className="form-control mb-2" placeholder="כותרת הפוסט..."
                                 value={newPostTitle} onChange={e => setNewPostTitle(e.target.value)} required />
                             <textarea className="form-control mb-2" placeholder="תוכן הפוסט..." rows="2"
                                 value={newPostBody} onChange={e => setNewPostBody(e.target.value)} required></textarea>
@@ -190,11 +191,11 @@ export default function Posts() {
                                             <div className="d-flex justify-content-between align-items-center">
                                                 <div style={{ cursor: 'pointer' }} onClick={() => { setSelectedPost(post); setShowComments(false); }}>
                                                     <strong>[{displayId}]</strong> {post.title}
-                                                    {!isMyPost && <span className="badge bg-secondary ms-2">משתמש {post.userId}</span>}
+                                                    {!isMyPost && <span className="badge bg-secondary ms-2">{post.authorName}</span>}
                                                 </div>
                                                 <div className="d-flex gap-1">
                                                     <button className="btn btn-sm btn-outline-primary" onClick={() => { setSelectedPost(post); setShowComments(false); }}>בחירה</button>
-                                                    
+
                                                     {/* כפתורי עריכה ומחיקה יופיעו רק בפוסטים שלנו! */}
                                                     {isMyPost && (
                                                         <>
@@ -222,7 +223,7 @@ export default function Posts() {
                             <h3 className="card-title text-primary">{selectedPost.title}</h3>
                             <hr />
                             <p className="card-text fs-5">{selectedPost.body}</p>
-                            
+
                             <button className="btn btn-info text-white mt-3" onClick={() => setShowComments(!showComments)}>
                                 {showComments ? 'הסתרת תגובות' : 'הצגת תגובות'}
                             </button>
@@ -230,9 +231,9 @@ export default function Posts() {
                             {showComments && (
                                 <div className="mt-4 bg-light p-3 rounded">
                                     <h5>תגובות ({comments.length})</h5>
-                                    
+
                                     <form onSubmit={handleAddComment} className="d-flex gap-2 mb-3 mt-3">
-                                        <input type="text" className="form-control" placeholder="כתיבת תגובה..." 
+                                        <input type="text" className="form-control" placeholder="כתיבת תגובה..."
                                             value={newCommentBody} onChange={e => setNewCommentBody(e.target.value)} required />
                                         <button type="submit" className="btn btn-success">הוספה</button>
                                     </form>
@@ -256,7 +257,7 @@ export default function Posts() {
                                                                 <small className="text-muted">{comment.email}</small>
                                                             </div>
                                                             <p className="mb-1 mt-2">{comment.body}</p>
-                                                            
+
                                                             {isMyComment && (
                                                                 <div className="d-flex gap-2 mt-2">
                                                                     <button className="btn btn-sm btn-warning" onClick={() => { setEditingCommentId(comment.id); setEditCommentBody(comment.body); }}>עריכה</button>

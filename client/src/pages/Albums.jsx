@@ -11,7 +11,7 @@ export default function Albums() {
     const [newAlbumTitle, setNewAlbumTitle] = usePersistedState('todoDraftTitle', '');
     const [searchQuery, setSearchQuery] = usePersistedState('todoDraftSearchQuery', '');
     const [searchCriteria, setSearchCriteria] = useState('');
-    
+
     // סטייטים לעריכה
     const [editingAlbumId, setEditingAlbumId] = useState('');
     const [editAlbumTitle, setEditAlbumTitle] = usePersistedState('todoDraftEditAlbumTitle', '');
@@ -88,18 +88,18 @@ export default function Albums() {
                 <h4 className="mb-0">האלבומים שלי</h4>
             </div>
             <div className="card-body">
-                
+
                 <div className="d-flex gap-2 mb-4">
                     <select className="form-select w-auto" value={searchCriteria} onChange={e => setSearchCriteria(e.target.value)}>
                         <option value="title">חיפוש בכותרת</option>
                         <option value="id">חיפוש לפי מזהה</option>
                     </select>
-                    <input type="text" className="form-control" placeholder="חיפוש אלבום..." 
+                    <input type="text" className="form-control" placeholder="חיפוש אלבום..."
                         value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
                 </div>
 
                 <form onSubmit={handleAddAlbum} className="d-flex gap-2 mb-4">
-                    <input type="text" className="form-control" placeholder="שם האלבום החדש..." 
+                    <input type="text" className="form-control" placeholder="שם האלבום החדש..."
                         value={newAlbumTitle} onChange={e => setNewAlbumTitle(e.target.value)} required />
                     <button type="submit" className="btn btn-success">יצירה</button>
                 </form>
@@ -108,19 +108,19 @@ export default function Albums() {
                     {displayAlbums.map(album => {
                         const displayId = album.serialNumber || album.id;
                         return (
-                            <div 
-                                key={album.id} 
+                            <div
+                                key={album.id}
                                 className="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
                                 style={{ cursor: 'pointer' }}
                                 onClick={() => editingAlbumId !== album.id && navigate(`/home/albums/${album.id}/photos`)}
                             >
                                 {editingAlbumId === album.id ? (
                                     <div className="d-flex w-100 gap-2" onClick={(e) => e.stopPropagation()}>
-                                        <input 
-                                            type="text" 
-                                            className="form-control" 
-                                            value={editAlbumTitle} 
-                                            onChange={(e) => setEditAlbumTitle(e.target.value)} 
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            value={editAlbumTitle}
+                                            onChange={(e) => setEditAlbumTitle(e.target.value)}
                                         />
                                         <button className="btn btn-sm btn-success" onClick={(e) => handleEditSave(e, album.id)}>שמירה</button>
                                         <button className="btn btn-sm btn-secondary" onClick={(e) => { e.stopPropagation(); setEditingAlbumId(null); }}>ביטול</button>

@@ -48,12 +48,12 @@ export default function Photos() {
         }
         const nextSerial = lastSerial + 1;
 
-        const newPhoto = {
-            albumId: Number(albumId),
-            serialNumber: nextSerial,
-            title: newPhotoTitle,
-            url: newPhotoUrl
-        };
+const newPhoto = {
+    albumId: albumId, // שומרים את המחרוזת כפי שהיא
+    serialNumber: nextSerial,
+    title: newPhotoTitle,
+    url: newPhotoUrl
+};
 
         const savedPhoto = await api.addPhoto(newPhoto);
         setPhotos([...photos, savedPhoto]);
